@@ -1,0 +1,195 @@
+:root {
+  --bg-body: #ffffff;
+  --text-main: #1a1a1a;
+  --card-bg: #f8f9fa;
+  --accent: #d90429;
+}
+
+[data-theme='dark'] {
+  --bg-body: #0a0a0a;
+  --text-main: #f1f1f1;
+  --card-bg: #161616;
+}
+
+body {
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  transition: background-color 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
+}
+
+.card {
+  background-color: var(--card-bg) !important;
+  color: var(--text-main) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.btn-primary { background-color: var(--accent); border: none; }
+.btn-primary:hover { background-color: #b30322; }
+/* Logo Styling */
+.logo-box {
+  background: var(--accent);
+  color: white;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 1.2rem;
+}
+
+/* Navbar Link Hover & Click (Requirement 4) */
+.nav-link {
+  color: var(--text-main) !important;
+  font-weight: 500;
+  transition: all 0.4s ease; /* Fade effect */
+  padding: 0.5rem 1rem;
+}
+
+.nav-link:hover {
+  color: var(--accent) !important; /* Change color on hover */
+  transform: translateY(-2px);
+}
+
+.nav-link:focus, .nav-link:active {
+  color: #ff4d6d !important; /* Change color after clicking */
+}
+
+/* Visitor Badge Styling */
+.visitor-badge {
+  background: rgba(217, 4, 41, 0.1);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 5px 15px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+/* Custom Smooth Carousel Transition */
+.carousel-item {
+  /* This controls how fast and smooth the slide moves */
+  transition: transform 1.2s cubic-bezier(0.7, 0, 0.3, 1) !important;
+}
+
+.carousel-fade .carousel-item {
+  /* If you use carousel-fade, this makes the cross-dissolve elegant */
+  transition-duration: 0.8s !important;
+  transition-property: opacity !important;
+}
+
+/* Ensure images always fill the container without stretching */
+.object-fit-cover {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Optional: Slight zoom effect on active slide */
+.carousel-item.active img {
+  animation: slowZoom 5s linear forwards;
+}
+
+@keyframes slowZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+.gallery-item img {
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1) rotate(1deg);
+}
+
+.gallery-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.7));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+.object-fit-cover {
+  object-fit: cover;
+}
+.socials a {
+  display: inline-block;
+  padding: 8px 12px;
+  margin: 5px;
+  background: #222;
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.socials a:hover {
+  background: #00bcd4;
+  transform: scale(1.05);
+}
+/* Add this to your index.css */
+iframe {
+  filter: grayscale(100%) invert(90%) contrast(90%);
+}
+
+iframe:hover {
+  filter: none; /* Map turns to color when user hovers */
+  transition: 0.5s ease;
+}
+/* Ticker Container */
+.ticker-wrap {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* The actual scrolling element */
+.ticker {
+  display: inline-block;
+  padding-left: 100%;
+  animation: ticker-animation 30s linear infinite;
+}
+
+.ticker-item {
+  display: inline-block;
+  padding: 0 50px;
+  font-size: 0.9rem;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+@keyframes ticker-animation {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Optional: Pause on hover so users can read the time easier */
+.ticker-wrap:hover .ticker {
+  animation-play-state: paused;
+}
